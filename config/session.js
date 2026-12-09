@@ -1,5 +1,8 @@
 
 const session = require("express-session");
+const pgSession = require("connect-pg-simple")(session);
+
+const db = require("../database/db");
 
 const sessionSecret = process.env.SESSION_SECRET;
 
@@ -8,6 +11,12 @@ if (!sessionSecret) {
 }
 
 const sessionConfig = session({
+    store: new pgSession({
+        pool: db,
+        tableName: "user_sessions",
+        createTableIfMissing: true
+    }),
+
     secret: sessionSecret,
     resave: false,
     saveUninitialized: false,

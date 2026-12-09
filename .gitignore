@@ -2,29 +2,6 @@
 # Dependencies
 node_modules/
 
-# Environment variables
-.env
-.env.*
-
-# Database files
-database/*.db
-database/*.db-shm
-database/*.db-wal
-
-# Logs
-*.log
-npm-debug.log*
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-# Editor
-.vscode/
-
-# Dependencies
-node_modules/
-
 # Environment variables and secrets
 .env
 .env.*
@@ -34,6 +11,11 @@ node_modules/
 database/*.db
 database/*.db-shm
 database/*.db-wal
+
+# Local admin and migration scripts
+create-admin.js
+reset-admin-password.js
+migrate-to-neon.js
 
 # Logs
 *.log
@@ -53,6 +35,3 @@ Thumbs.db
 
 # Coverage
 coverage/
-# Local admin setup scripts
-create-admin.js
-reset-admin-password.js

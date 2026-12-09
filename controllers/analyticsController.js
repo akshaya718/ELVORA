@@ -5,31 +5,31 @@ const db = require("../database/db");
 // ADMIN DASHBOARD STATISTICS
 // =====================================
 
-const getDashboardStats = (req, res) => {
+const getDashboardStats = async (req, res) => {
     try {
-        const projectCount = db.prepare(
+        const projectResult = await db.query(
             "SELECT COUNT(*) AS total FROM projects"
-        ).get().total;
+        );
 
-        const skillCount = db.prepare(
+        const skillResult = await db.query(
             "SELECT COUNT(*) AS total FROM skills"
-        ).get().total;
+        );
 
-        const certificateCount = db.prepare(
+        const certificateResult = await db.query(
             "SELECT COUNT(*) AS total FROM certificates"
-        ).get().total;
+        );
 
-        const messageCount = db.prepare(
+        const messageResult = await db.query(
             "SELECT COUNT(*) AS total FROM contact_messages"
-        ).get().total;
+        );
 
         return res.status(200).json({
             success: true,
             statistics: {
-                projects: projectCount,
-                skills: skillCount,
-                certificates: certificateCount,
-                messages: messageCount
+                projects: Number(projectResult.rows[0].total),
+                skills: Number(skillResult.rows[0].total),
+                certificates: Number(certificateResult.rows[0].total),
+                messages: Number(messageResult.rows[0].total)
             }
         });
 
@@ -43,11 +43,12 @@ const getDashboardStats = (req, res) => {
     }
 };
 
+
 // =====================================
 // TRACK PORTFOLIO VISITS (PUBLIC)
 // =====================================
 
-const trackVisit = (req, res) => {
+const trackVisit = async (req, res) => {
     try {
         const page = req.body.page;
 
@@ -63,10 +64,10 @@ const trackVisit = (req, res) => {
         }
 
         // Store anonymous page visits without collecting IP addresses.
-        db.prepare(`
+        await db.query(`
             INSERT INTO visitor_analytics (page)
-            VALUES (?)
-        `).run(page);
+            VALUES ($1)
+        `, [page]);
 
         return res.status(201).json({
             success: true,
@@ -83,56 +84,59 @@ const trackVisit = (req, res) => {
     }
 };
 
+
 // =====================================
 // GET PORTFOLIO ANALYTICS (ADMIN)
 // =====================================
 
-const getPortfolioAnalytics = (req, res) => {
+const getPortfolioAnalytics = async (req, res) => {
     try {
-        const totalVisits = db.prepare(`
+        const totalVisitsResult = await db.query(`
             SELECT COUNT(*) AS total
             FROM visitor_analytics
-        `).get().total;
+        `);
 
-        const pagesTracked = db.prepare(`
+        const pagesTrackedResult = await db.query(`
             SELECT COUNT(DISTINCT page) AS total
             FROM visitor_analytics
-        `).get().total;
+        `);
 
-        const popularPages = db.prepare(`
+        const popularPagesResult = await db.query(`
             SELECT page, COUNT(*) AS visits
             FROM visitor_analytics
             GROUP BY page
             ORDER BY visits DESC
-        `).all();
+        `);
 
-        const dailyVisits = db.prepare(`
+        const dailyVisitsResult = await db.query(`
             SELECT
-                DATE(visited_at) AS date,
+                TO_CHAR(DATE(visited_at), 'YYYY-MM-DD') AS date,
                 COUNT(*) AS visits
             FROM visitor_analytics
-            WHERE visited_at >= datetime('now', '-6 days')
+            WHERE visited_at >= CURRENT_TIMESTAMP - INTERVAL '6 days'
             GROUP BY DATE(visited_at)
-            ORDER BY date ASC
-        `).all();
+            ORDER BY DATE(visited_at) ASC
+        `);
 
-        const recentActivity = db.prepare(`
+        const recentActivityResult = await db.query(`
             SELECT page, visited_at
             FROM visitor_analytics
             ORDER BY visited_at DESC
             LIMIT 15
-        `).all();
+        `);
+
+        const popularPages = popularPagesResult.rows;
 
         return res.status(200).json({
             success: true,
-            totalVisits,
-            pagesTracked,
+            totalVisits: Number(totalVisitsResult.rows[0].total),
+            pagesTracked: Number(pagesTrackedResult.rows[0].total),
             mostVisitedPage: popularPages.length > 0
                 ? popularPages[0].page
                 : "-",
             popularPages,
-            dailyVisits,
-            recentActivity
+            dailyVisits: dailyVisitsResult.rows,
+            recentActivity: recentActivityResult.rows
         });
 
     } catch (error) {
@@ -144,6 +148,7 @@ const getPortfolioAnalytics = (req, res) => {
         });
     }
 };
+
 
 // =====================================
 // EXPORT FUNCTIONS

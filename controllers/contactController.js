@@ -5,7 +5,7 @@ const db = require("../database/db");
 // SUBMIT CONTACT MESSAGE (PUBLIC)
 // =====================================
 
-const submitContactMessage = (req, res) => {
+const submitContactMessage = async (req, res) => {
     try {
         const { name, email, subject, message } = req.body;
 
@@ -50,21 +50,22 @@ const submitContactMessage = (req, res) => {
             });
         }
 
-        const result = db.prepare(`
+        const result = await db.query(`
             INSERT INTO contact_messages
             (name, email, subject, message)
-            VALUES (?, ?, ?, ?)
-        `).run(
+            VALUES ($1, $2, $3, $4)
+            RETURNING id
+        `, [
             cleanName,
             cleanEmail,
             cleanSubject,
             cleanMessage
-        );
+        ]);
 
         return res.status(201).json({
             success: true,
             message: "Your message has been sent successfully.",
-            messageId: result.lastInsertRowid
+            messageId: result.rows[0].id
         });
 
     } catch (error) {
@@ -77,21 +78,22 @@ const submitContactMessage = (req, res) => {
     }
 };
 
+
 // =====================================
 // GET ALL CONTACT MESSAGES (ADMIN)
 // =====================================
 
-const getAllMessages = (req, res) => {
+const getAllMessages = async (req, res) => {
     try {
-        const messages = db.prepare(`
+        const result = await db.query(`
             SELECT *
             FROM contact_messages
             ORDER BY created_at DESC
-        `).all();
+        `);
 
         return res.status(200).json({
             success: true,
-            messages: messages
+            messages: result.rows
         });
 
     } catch (error) {
@@ -104,11 +106,12 @@ const getAllMessages = (req, res) => {
     }
 };
 
+
 // =====================================
 // MARK MESSAGE AS READ OR UNREAD
 // =====================================
 
-const markMessageAsRead = (req, res) => {
+const markMessageAsRead = async (req, res) => {
     try {
         const id = Number(req.params.id);
         const isRead = req.body.is_read;
@@ -127,13 +130,14 @@ const markMessageAsRead = (req, res) => {
             });
         }
 
-        const result = db.prepare(`
+        const result = await db.query(`
             UPDATE contact_messages
-            SET is_read = ?
-            WHERE id = ?
-        `).run(isRead, id);
+            SET is_read = $1
+            WHERE id = $2
+            RETURNING id
+        `, [isRead, id]);
 
-        if (result.changes === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Message not found."
@@ -155,11 +159,12 @@ const markMessageAsRead = (req, res) => {
     }
 };
 
+
 // =====================================
 // DELETE CONTACT MESSAGE (ADMIN)
 // =====================================
 
-const deleteMessage = (req, res) => {
+const deleteMessage = async (req, res) => {
     try {
         const id = Number(req.params.id);
 
@@ -170,12 +175,13 @@ const deleteMessage = (req, res) => {
             });
         }
 
-        const result = db.prepare(`
+        const result = await db.query(`
             DELETE FROM contact_messages
-            WHERE id = ?
-        `).run(id);
+            WHERE id = $1
+            RETURNING id
+        `, [id]);
 
-        if (result.changes === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Message not found."
@@ -196,6 +202,7 @@ const deleteMessage = (req, res) => {
         });
     }
 };
+
 
 // =====================================
 // EXPORT FUNCTIONS

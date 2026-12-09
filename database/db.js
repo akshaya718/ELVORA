@@ -1,25 +1,31 @@
 
-const Database = require("better-sqlite3");
-const path = require("path");
+const { Pool } = require("pg");
 const fs = require("fs");
+const path = require("path");
 
-// Database file location
-const databasePath = path.join(__dirname, "elvora.db");
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
+    }
+});
 
-// Create database connection
-const db = new Database(databasePath);
+// Initialize database tables
+const initializeDatabase = async () => {
+    try {
+        const schemaPath = path.join(__dirname, "schema.sql");
+        const schema = fs.readFileSync(schemaPath, "utf8");
 
-// Enable foreign keys
-db.pragma("foreign_keys = ON");
+        await pool.query(schema);
 
-// Read database schema
-const schemaPath = path.join(__dirname, "schema.sql");
-const schema = fs.readFileSync(schemaPath, "utf8");
+        console.log("ELVORA Neon PostgreSQL Connected Successfully!");
 
-// Create tables automatically
-db.exec(schema);
+    } catch (error) {
+        console.error("Database initialization failed:", error.message);
+        throw error;
+    }
+};
 
-console.log("ELVORA SQLite Database Connected Successfully!");
-
-// Export database connection
-module.exports = db;
+// Export database pool and initialization function
+module.exports = pool;
+module.exports.initializeDatabase = initializeDatabase;

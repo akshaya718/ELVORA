@@ -1,17 +1,17 @@
-
 const db = require("../database/db");
 
 // Get all skills
-const getAllSkills = (req, res) => {
+const getAllSkills = async (req, res) => {
     try {
-        const skills = db.prepare(
+        const result = await db.query(
             "SELECT * FROM skills ORDER BY created_at DESC"
-        ).all();
+        );
 
         return res.status(200).json({
             success: true,
-            skills: skills
+            skills: result.rows
         });
+
     } catch (error) {
         console.error("Get skills error:", error);
 
@@ -23,7 +23,7 @@ const getAllSkills = (req, res) => {
 };
 
 // Add a new skill
-const addSkill = (req, res) => {
+const addSkill = async (req, res) => {
     try {
         const { name, category, proficiency } = req.body;
 
@@ -43,16 +43,18 @@ const addSkill = (req, res) => {
             });
         }
 
-        const result = db.prepare(`
+        const result = await db.query(`
             INSERT INTO skills (name, category, proficiency)
-            VALUES (?, ?, ?)
-        `).run(name.trim(), category.trim(), level);
+            VALUES ($1, $2, $3)
+            RETURNING id
+        `, [name.trim(), category.trim(), level]);
 
         return res.status(201).json({
             success: true,
             message: "Skill added successfully.",
-            skillId: result.lastInsertRowid
+            skillId: result.rows[0].id
         });
+
     } catch (error) {
         console.error("Add skill error:", error);
 
@@ -64,7 +66,7 @@ const addSkill = (req, res) => {
 };
 
 // Update an existing skill
-const updateSkill = (req, res) => {
+const updateSkill = async (req, res) => {
     try {
         const skillId = Number(req.params.id);
         const { name, category, proficiency } = req.body;
@@ -92,13 +94,14 @@ const updateSkill = (req, res) => {
             });
         }
 
-        const result = db.prepare(`
+        const result = await db.query(`
             UPDATE skills
-            SET name = ?, category = ?, proficiency = ?
-            WHERE id = ?
-        `).run(name.trim(), category.trim(), level, skillId);
+            SET name = $1, category = $2, proficiency = $3
+            WHERE id = $4
+            RETURNING id
+        `, [name.trim(), category.trim(), level, skillId]);
 
-        if (result.changes === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Skill not found."
@@ -109,6 +112,7 @@ const updateSkill = (req, res) => {
             success: true,
             message: "Skill updated successfully."
         });
+
     } catch (error) {
         console.error("Update skill error:", error);
 
@@ -120,7 +124,7 @@ const updateSkill = (req, res) => {
 };
 
 // Delete a skill
-const deleteSkill = (req, res) => {
+const deleteSkill = async (req, res) => {
     try {
         const skillId = Number(req.params.id);
 
@@ -131,11 +135,12 @@ const deleteSkill = (req, res) => {
             });
         }
 
-        const result = db.prepare(
-            "DELETE FROM skills WHERE id = ?"
-        ).run(skillId);
+        const result = await db.query(
+            "DELETE FROM skills WHERE id = $1 RETURNING id",
+            [skillId]
+        );
 
-        if (result.changes === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Skill not found."
@@ -146,6 +151,7 @@ const deleteSkill = (req, res) => {
             success: true,
             message: "Skill deleted successfully."
         });
+
     } catch (error) {
         console.error("Delete skill error:", error);
 

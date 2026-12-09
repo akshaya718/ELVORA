@@ -1,4 +1,3 @@
-
 const db = require("../database/db");
 const bcrypt = require("bcrypt");
 
@@ -7,7 +6,6 @@ const loginAdmin = async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        // Check empty fields
         if (!username || !password) {
             return res.status(400).json({
                 success: false,
@@ -16,9 +14,12 @@ const loginAdmin = async (req, res) => {
         }
 
         // Find admin account
-        const admin = db.prepare(
-            "SELECT * FROM admins WHERE username = ?"
-        ).get(username);
+        const result = await db.query(
+            "SELECT * FROM admins WHERE username = $1",
+            [username]
+        );
+
+        const admin = result.rows[0];
 
         if (!admin) {
             return res.status(401).json({
@@ -40,7 +41,7 @@ const loginAdmin = async (req, res) => {
             });
         }
 
-        // Regenerate session after successful login
+        // Regenerate session
         req.session.regenerate((err) => {
             if (err) {
                 return res.status(500).json({
@@ -104,7 +105,7 @@ const logoutAdmin = (req, res) => {
 
 // Check admin login status
 const checkAdmin = (req, res) => {
-    if (!req.session.admin) {
+    if (!req.session || !req.session.admin) {
         return res.status(401).json({
             success: false,
             message: "Not authenticated"

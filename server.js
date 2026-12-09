@@ -8,9 +8,10 @@ const rateLimit = require("express-rate-limit");
 dotenv.config();
 
 const app = express();
+
 app.set("trust proxy", 1);
 
-// Connect SQLite database
+// Connect Neon PostgreSQL database
 const db = require("./database/db");
 
 // Session configuration
@@ -25,7 +26,6 @@ const certificateRoutes = require("./routes/certificateRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 
 // Security middleware
-// Allow Chart.js to load from jsDelivr.
 app.use(
     helmet({
         contentSecurityPolicy: {
@@ -68,6 +68,25 @@ app.use("/api/skills", skillRoutes);
 app.use("/api/certificates", certificateRoutes);
 app.use("/api/contact", contactRoutes);
 
+// Protect admin HTML pages
+app.use("/admin", (req, res, next) => {
+
+    if (
+        req.path === "/login.html" ||
+        req.path === "/login"
+    ) {
+        return next();
+    }
+
+    if (req.path.endsWith(".html")) {
+        if (!req.session || !req.session.admin) {
+            return res.redirect("/admin/login.html");
+        }
+    }
+
+    next();
+});
+
 // Serve frontend files
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -99,14 +118,26 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Start server
+// Start server only after Neon database initialization
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log("-----------------------------------");
-    console.log("       ELVORA SERVER STARTED");
-    console.log("-----------------------------------");
-    console.log(`Server URL: http://localhost:${PORT}`);
-    console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
-    console.log("-----------------------------------");
-});
+const startServer = async () => {
+    try {
+        await db.initializeDatabase();
+
+        app.listen(PORT, () => {
+            console.log("-----------------------------------");
+            console.log("       ELVORA SERVER STARTED");
+            console.log("-----------------------------------");
+            console.log(`Server URL: http://localhost:${PORT}`);
+            console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
+            console.log("-----------------------------------");
+        });
+
+    } catch (error) {
+        console.error("Unable to start ELVORA:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();

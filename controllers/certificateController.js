@@ -1,16 +1,15 @@
-
 const db = require("../database/db");
 
 // Get all certificates
-const getAllCertificates = (req, res) => {
+const getAllCertificates = async (req, res) => {
     try {
-        const certificates = db.prepare(
+        const result = await db.query(
             "SELECT * FROM certificates ORDER BY created_at DESC"
-        ).all();
+        );
 
         return res.status(200).json({
             success: true,
-            certificates: certificates
+            certificates: result.rows
         });
 
     } catch (error) {
@@ -25,7 +24,7 @@ const getAllCertificates = (req, res) => {
 
 
 // Add a new certificate
-const addCertificate = (req, res) => {
+const addCertificate = async (req, res) => {
     try {
         const {
             title,
@@ -41,21 +40,22 @@ const addCertificate = (req, res) => {
             });
         }
 
-        const result = db.prepare(`
+        const result = await db.query(`
             INSERT INTO certificates
             (title, organization, issue_date, certificate_url)
-            VALUES (?, ?, ?, ?)
-        `).run(
+            VALUES ($1, $2, $3, $4)
+            RETURNING id
+        `, [
             title.trim(),
             organization || "",
             issue_date || "",
             certificate_url || ""
-        );
+        ]);
 
         return res.status(201).json({
             success: true,
             message: "Certificate added successfully.",
-            certificateId: result.lastInsertRowid
+            certificateId: result.rows[0].id
         });
 
     } catch (error) {
@@ -70,7 +70,7 @@ const addCertificate = (req, res) => {
 
 
 // Update an existing certificate
-const updateCertificate = (req, res) => {
+const updateCertificate = async (req, res) => {
     try {
         const certificateId = Number(req.params.id);
 
@@ -95,22 +95,23 @@ const updateCertificate = (req, res) => {
             });
         }
 
-        const result = db.prepare(`
+        const result = await db.query(`
             UPDATE certificates
-            SET title = ?,
-                organization = ?,
-                issue_date = ?,
-                certificate_url = ?
-            WHERE id = ?
-        `).run(
+            SET title = $1,
+                organization = $2,
+                issue_date = $3,
+                certificate_url = $4
+            WHERE id = $5
+            RETURNING id
+        `, [
             title.trim(),
             organization || "",
             issue_date || "",
             certificate_url || "",
             certificateId
-        );
+        ]);
 
-        if (result.changes === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Certificate not found."
@@ -134,7 +135,7 @@ const updateCertificate = (req, res) => {
 
 
 // Delete a certificate
-const deleteCertificate = (req, res) => {
+const deleteCertificate = async (req, res) => {
     try {
         const certificateId = Number(req.params.id);
 
@@ -145,11 +146,12 @@ const deleteCertificate = (req, res) => {
             });
         }
 
-        const result = db.prepare(
-            "DELETE FROM certificates WHERE id = ?"
-        ).run(certificateId);
+        const result = await db.query(
+            "DELETE FROM certificates WHERE id = $1 RETURNING id",
+            [certificateId]
+        );
 
-        if (result.changes === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Certificate not found."
