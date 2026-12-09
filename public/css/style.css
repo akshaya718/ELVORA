@@ -1,0 +1,561 @@
+
+/* =========================================
+   ELVORA - COMPLETE WEBSITE DESIGN
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #f8f7f4;
+    --white: #ffffff;
+    --dark: #20201e;
+    --text: #393934;
+    --muted: #77766f;
+    --accent: #a28b70;
+    --border: #e8e5df;
+    --light: #efede7;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.site-header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1400px;
+    min-height: 85px;
+    margin: auto;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #55544f;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: 600px;
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 60px;
+    background: var(--light);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-label {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.13;
+    letter-spacing: -2px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.hero-content h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 620px;
+    margin-top: 25px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 27px;
+    border: 1px solid var(--dark);
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.primary-button {
+    background: var(--dark);
+    color: var(--white);
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--dark);
+}
+
+.primary-button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.secondary-button:hover {
+    background: var(--dark);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* HERO DECORATION */
+
+.hero-side-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-decoration {
+    width: 100%;
+    max-width: 360px;
+    min-height: 320px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark);
+    border-radius: 4px;
+    color: var(--white);
+}
+
+.hero-decoration span {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 8px;
+}
+
+.hero-decoration p {
+    margin-top: 15px;
+    color: #d5d1c9;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading p {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro-section {
+    padding: 95px 8%;
+    background: var(--white);
+}
+
+.intro-description {
+    max-width: 760px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--dark);
+}
+
+/* =========================================
+   EXPLORE SECTION
+========================================= */
+
+.home-sections {
+    padding: 95px 8%;
+    background: var(--background);
+}
+
+.home-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* INDIVIDUAL CARDS */
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 240px;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+.home-card > span:first-child {
+    display: block;
+    margin-bottom: 22px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.home-card h3 {
+    color: var(--dark);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.home-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.home-card .card-link {
+    display: inline-block;
+    margin-top: auto;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.home-card:hover .card-link {
+    color: var(--dark);
+}
+
+/* =========================================
+   CONTACT CTA
+========================================= */
+
+.home-contact {
+    padding: 95px 8%;
+    text-align: center;
+    background: var(--light);
+}
+
+.home-contact > p {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.home-contact h2 {
+    color: var(--dark);
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    padding: 45px 8%;
+    background: var(--dark);
+    text-align: center;
+}
+
+.site-footer .logo {
+    display: inline-block;
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+.site-footer p {
+    color: #d5d1c9;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.site-footer .footer-copy {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #aaa69e;
+}
+
+/* =========================================
+   GENERAL PAGE ELEMENTS
+========================================= */
+
+section {
+    width: 100%;
+}
+
+h1, h2, h3, h4 {
+    color: var(--dark);
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--accent);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* PROJECT AND SKILL GRIDS */
+
+#projectsContainer,
+#skillsContainer,
+#certificatesContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.project-card,
+.skill-card,
+.certificate-card {
+    min-width: 0;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.skill-progress-background {
+    width: 100%;
+    height: 8px;
+    background: #e9e6df;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.skill-progress-bar {
+    height: 100%;
+    background: var(--accent);
+}
+
+/* PROJECT DETAILS */
+
+#projectDetails {
+    padding: 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+#projectDetails a {
+    display: inline-block;
+    margin: 15px 15px 0 0;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 22px 5%;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-side-content {
+        justify-content: flex-start;
+    }
+
+    #projectsContainer,
+    #skillsContainer,
+    #certificatesContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .hero-section,
+    .intro-section,
+    .home-sections,
+    .home-contact {
+        padding: 60px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-decoration {
+        min-height: 230px;
+    }
+
+    .hero-decoration span {
+        font-size: 30px;
+    }
+
+    .home-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-card {
+        min-height: 220px;
+        padding: 28px;
+    }
+
+    #projectsContainer,
+    #skillsContainer,
+    #certificatesContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+}

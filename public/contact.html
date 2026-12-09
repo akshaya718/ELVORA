@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | ELVORA</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/animations.css">
+
+    <style>
+        .contact-hero {
+            min-height: 350px;
+            padding: 90px 9%;
+            background: #20201e;
+            color: #f8f6f1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::after {
+            content: "CONNECT";
+            position: absolute;
+            right: -15px;
+            bottom: -35px;
+            font-size: clamp(90px, 17vw, 210px);
+            font-weight: 800;
+            color: rgba(255,255,255,0.035);
+            pointer-events: none;
+        }
+
+        .contact-hero .hero-label {
+            color: #c5a77b;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .contact-hero h1 {
+            font-size: clamp(38px, 6.5vw, 72px);
+            font-weight: 500;
+            line-height: 1.15;
+            max-width: 850px;
+        }
+
+        .contact-hero h1 span {
+            color: #c5a77b;
+            font-style: italic;
+        }
+
+        .contact-hero > p:last-child {
+            color: #c5c2bb;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .contact-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 90px 9% 110px;
+        }
+
+        .contact-heading {
+            margin-bottom: 45px;
+        }
+
+        .contact-heading span {
+            color: #a38359;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .contact-heading h2 {
+            color: #252522;
+            font-size: clamp(30px, 4vw, 45px);
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        .contact-heading p {
+            color: #77746e;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .contact-info {
+            background: #20201e;
+            color: #f8f6f1;
+            padding: 40px 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::after {
+            content: "ELVORA";
+            position: absolute;
+            bottom: -15px;
+            right: -10px;
+            font-size: 60px;
+            font-weight: 800;
+            color: rgba(255,255,255,0.035);
+        }
+
+        .contact-info .info-label {
+            color: #c5a77b;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+        }
+
+        .contact-info h2 {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .contact-info > p {
+            color: #c5c2bb;
+            line-height: 1.9;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .info-divider {
+            width: 50px;
+            height: 2px;
+            background: #c5a77b;
+            margin: 28px 0;
+        }
+
+        .contact-form {
+            background: #f7f5f0;
+            border: 1px solid #e9e5dd;
+            padding: 40px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 23px;
+        }
+
+        .contact-form label {
+            display: block;
+            color: #252522;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid #dedad2;
+            background: #fff;
+            color: #252522;
+            border-radius: 3px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #b49365;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #aaa69e;
+        }
+
+        .contact-form textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 16px;
+            background: #20201e;
+            color: #fff;
+            border: 1px solid #20201e;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.25s ease;
+        }
+
+        .contact-form button:hover {
+            background: #a38359;
+            border-color: #a38359;
+        }
+
+        .contact-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #contactMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .contact-bottom {
+            text-align: center;
+            padding: 70px 20px;
+            background: #eeeae2;
+        }
+
+        .contact-bottom p {
+            color: #a38359;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .contact-bottom h2 {
+            color: #252522;
+            font-size: clamp(27px, 4vw, 42px);
+            font-weight: 500;
+        }
+
+        @media (max-width: 750px) {
+            .contact-hero {
+                min-height: 300px;
+                padding: 75px 7%;
+            }
+
+            .contact-page {
+                padding: 65px 7% 75px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 28px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="/index.html" class="logo">ELVORA</a>
+
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/skills.html">Skills</a>
+                <a href="/experience.html">Experience</a>
+                <a href="/certificates.html">Certificates</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="contact-hero">
+            <p class="hero-label">GET IN TOUCH</p>
+            <h1>Let's Start a <span>Conversation.</span></h1>
+            <p>Have an idea, a question or an opportunity? Let's connect.</p>
+        </section>
+
+        <section class="contact-page">
+
+            <div class="contact-heading">
+                <span>CONTACT ME</span>
+                <h2>I'd Love to Hear From You.</h2>
+                <p>
+                    Have a project idea, collaboration opportunity,
+                    or question? Send me a message using the form below.
+                </p>
+            </div>
+
+            <section class="contact-container">
+
+                <div class="contact-info">
+
+                    <p class="info-label">LET'S CONNECT</p>
+
+                    <h2>Start Something Meaningful.</h2>
+
+                    <p>
+                        I'm always interested in learning, building
+                        meaningful projects, and exploring new opportunities.
+                    </p>
+
+                    <div class="info-divider"></div>
+
+                    <p>
+                        <strong>ELVORA</strong><br>
+                        Creating Digital Experiences That Matter.
+                    </p>
+
+                    <p>
+                        Send me a message. I'll get back to you
+                        as soon as possible.
+                    </p>
+
+                </div>
+
+                <form class="contact-form" id="contactForm">
+
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            maxlength="254"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="What is this about?"
+                            maxlength="150"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Write your message here..."
+                            maxlength="5000"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" id="contactSubmitButton">
+                        Send Message →
+                    </button>
+
+                    <p id="contactMessage" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+        </section>
+
+        <section class="contact-bottom">
+            <p>THANK YOU FOR VISITING</p>
+            <h2>Let's Create Something Meaningful.</h2>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="/index.html" class="logo">ELVORA</a>
+        <p>Creating Digital Experiences That Matter.</p>
+        <p class="footer-copy">© 2026 ELVORA. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/contact.js"></script>
+    <script src="/js/visitor-tracking.js"></script>
+
+</body>
+</html>

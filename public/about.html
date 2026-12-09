@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Me | ELVORA</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/animations.css">
+
+    <style>
+        .about-hero {
+            min-height: 410px;
+            padding: 100px 9%;
+            background: #20201e;
+            color: #f8f6f1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::after {
+            content: "ABOUT";
+            position: absolute;
+            right: -15px;
+            bottom: -40px;
+            font-size: clamp(110px, 20vw, 250px);
+            font-weight: 800;
+            color: rgba(255,255,255,0.035);
+            pointer-events: none;
+        }
+
+        .about-hero .hero-label {
+            color: #c5a77b;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(48px, 8vw, 88px);
+            line-height: 1.05;
+            font-weight: 500;
+        }
+
+        .about-hero h1 span {
+            color: #c5a77b;
+            font-style: italic;
+        }
+
+        .about-hero > p:last-child {
+            color: #c5c2bb;
+            margin-top: 24px;
+            font-size: 17px;
+        }
+
+        .about-intro {
+            padding: 100px 9%;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 75px;
+            align-items: start;
+        }
+
+        .about-intro .section-heading h2 {
+            font-size: clamp(32px, 4vw, 49px);
+            line-height: 1.2;
+        }
+
+        .about-description {
+            border-left: 2px solid #c5a77b;
+            padding-left: 30px;
+            color: #77746e;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .about-description p {
+            margin-bottom: 18px;
+        }
+
+        .about-approach {
+            background: #f7f5f0;
+            padding: 90px 9% 100px;
+        }
+
+        .about-approach .section-heading {
+            margin-bottom: 45px;
+        }
+
+        .about-approach .section-heading h2 {
+            font-size: clamp(32px, 4vw, 48px);
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .approach-card {
+            background: #fff;
+            padding: 35px 28px;
+            border: 1px solid #e9e5dd;
+            min-height: 240px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .approach-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        .approach-card .card-number {
+            color: #b49365;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .approach-card h3 {
+            color: #252522;
+            font-size: 23px;
+            font-weight: 500;
+            margin: 35px 0 15px;
+        }
+
+        .approach-card p {
+            color: #77746e;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .about-quote {
+            padding: 85px 12%;
+            text-align: center;
+            background: #fff;
+        }
+
+        .about-quote .quote-label {
+            color: #a38359;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 22px;
+        }
+
+        .about-quote h2 {
+            max-width: 850px;
+            margin: auto;
+            font-size: clamp(28px, 4.5vw, 49px);
+            font-weight: 500;
+            line-height: 1.4;
+            color: #252522;
+        }
+
+        .about-cta {
+            background: #20201e;
+            color: #f8f6f1;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .about-cta > p {
+            color: #c5a77b;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .about-cta h2 {
+            font-size: clamp(30px, 4vw, 46px);
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 800px) {
+            .about-intro {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 70px 7%;
+            }
+
+            .approach-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-approach {
+                padding: 70px 7%;
+            }
+
+            .about-hero {
+                min-height: 330px;
+                padding: 80px 7%;
+            }
+
+            .about-description {
+                padding-left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="/index.html" class="logo">ELVORA</a>
+
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/skills.html">Skills</a>
+                <a href="/experience.html">Experience</a>
+                <a href="/certificates.html">Certificates</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="about-hero">
+            <p class="hero-label">GET TO KNOW ME</p>
+            <h1>About <span>Me.</span></h1>
+            <p>My journey, interests and passion for technology.</p>
+        </section>
+
+        <section class="about-intro">
+
+            <div class="section-heading">
+                <p>MY INTRODUCTION</p>
+                <h2>A Little About My Journey.</h2>
+            </div>
+
+            <div class="about-description">
+                <p>
+                    I am a Computer Science and Engineering student
+                    interested in software development, problem-solving
+                    and emerging technologies.
+                </p>
+
+                <p>
+                    I enjoy learning new concepts, experimenting with
+                    ideas and transforming them into practical projects.
+                </p>
+
+                <p>
+                    My goal is to continuously improve my technical
+                    knowledge and create digital solutions that make
+                    a meaningful difference.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="about-approach">
+
+            <div class="section-heading">
+                <p>MY APPROACH</p>
+                <h2>How I Think and Work</h2>
+            </div>
+
+            <div class="approach-grid">
+
+                <article class="approach-card">
+                    <span class="card-number">01 / CURIOSITY</span>
+                    <h3>Curiosity</h3>
+                    <p>
+                        I enjoy exploring new technologies and
+                        learning how things work. Every new idea
+                        gives me an opportunity to discover something.
+                    </p>
+                </article>
+
+                <article class="approach-card">
+                    <span class="card-number">02 / THINKING</span>
+                    <h3>Problem Solving</h3>
+                    <p>
+                        I like breaking complex problems into
+                        manageable solutions and approaching
+                        challenges with a logical mindset.
+                    </p>
+                </article>
+
+                <article class="approach-card">
+                    <span class="card-number">03 / GROWTH</span>
+                    <h3>Continuous Growth</h3>
+                    <p>
+                        I believe every project is an opportunity
+                        to learn, improve and build better solutions
+                        through consistent practice.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="about-quote">
+            <p class="quote-label">MY BELIEF</p>
+            <h2>
+                "Great things are built through curiosity,
+                consistency and the courage to keep learning."
+            </h2>
+        </section>
+
+        <section class="about-cta">
+            <p>LET'S CONNECT</p>
+            <h2>Have Something in Mind?</h2>
+            <a href="/contact.html" class="primary-button">
+                Contact Me →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="/index.html" class="logo">ELVORA</a>
+        <p>Creating Digital Experiences That Matter.</p>
+        <p class="footer-copy">© 2026 ELVORA. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/visitor-tracking.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ELVORA | Admin Login</title>
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <div class="login-brand">
+            <h1>ELVORA<span>.</span></h1>
+            <p>Creating Digital Experiences That Matter.</p>
+        </div>
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <h2>Welcome Back</h2>
+                <p>Sign in to manage your portfolio.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <p id="loginMessage" role="alert"></p>
+
+                <button type="submit" id="loginButton" class="login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <p>ELVORA Admin Panel</p>
+                <p>Secure Administrator Access</p>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 ELVORA. All rights reserved.
+        </p>
+
+    </main>
+
+    <script src="/js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ELVORA | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>ELVORA<span>.</span></h2>
+                <p>ADMIN PANEL</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/admin/dashboard.html" class="nav-link active">
+                    Overview
+                </a>
+
+                <a href="/admin/manage-projects.html" class="nav-link">
+                    Projects
+                </a>
+
+                <a href="/admin/manage-skills.html" class="nav-link">
+                    Skills
+                </a>
+
+                <a href="/admin/manage-certificates.html" class="nav-link">
+                    Certificates
+                </a>
+
+                <a href="/admin/messages.html" class="nav-link">
+                    Messages
+                </a>
+
+                <a href="/admin/analytics.html" class="nav-link">
+                    Analytics
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-button">
+                    Log Out
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <p class="header-label">ADMINISTRATION</p>
+                    <h1>Dashboard Overview</h1>
+                    <p class="header-description">
+                        Welcome to your ELVORA portfolio management system.
+                    </p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-icon">A</div>
+                    <div>
+                        <h4 id="adminName">Administrator</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div>
+                    <p class="welcome-label">YOUR DIGITAL SPACE</p>
+                    <h2>Manage Your Portfolio.</h2>
+                    <p>
+                        Manage your projects, skills, certificates
+                        and messages from one place.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    E.
+                </div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="statistics-section">
+
+                <div class="section-heading">
+                    <h2>Portfolio Summary</h2>
+                    <p>Your website at a glance</p>
+                </div>
+
+                <div class="statistics-grid">
+
+                    <div class="stat-card">
+                        <p>Total Projects</p>
+                        <h3 id="projectCount">--</h3>
+                        <span>Portfolio projects</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Skills</p>
+                        <h3 id="skillCount">--</h3>
+                        <span>Technical skills</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Certificates</p>
+                        <h3 id="certificateCount">--</h3>
+                        <span>Achievements</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Messages</p>
+                        <h3 id="messageCount">--</h3>
+                        <span>Contact messages</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="quick-actions-section">
+
+                <div class="section-heading">
+                    <h2>Quick Actions</h2>
+                    <p>Access your management tools</p>
+                </div>
+
+                <div class="actions-grid">
+
+                    <a href="/admin/manage-projects.html" class="action-card">
+                        <span class="action-number">01</span>
+                        <h3>Manage Projects</h3>
+                        <p>Add, edit and organize your projects.</p>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="/admin/manage-skills.html" class="action-card">
+                        <span class="action-number">02</span>
+                        <h3>Manage Skills</h3>
+                        <p>Update your technical skills.</p>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="/admin/manage-certificates.html" class="action-card">
+                        <span class="action-number">03</span>
+                        <h3>Certificates</h3>
+                        <p>Manage your certificates and achievements.</p>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="/admin/messages.html" class="action-card">
+                        <span class="action-number">04</span>
+                        <h3>View Messages</h3>
+                        <p>Read messages received from visitors.</p>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                © 2026 ELVORA. Creating Digital Experiences That Matter.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+
+</body>
+</html>

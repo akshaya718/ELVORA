@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore ELVORA's portfolio of creative projects, web applications and software solutions.">
+
+    <title>Projects | ELVORA</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/animations.css">
+
+    <style>
+
+        /* PROJECT PAGE HERO */
+
+        .projects-hero {
+            min-height: 430px;
+            padding: 90px 8%;
+            background: #20201e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .projects-hero::after {
+            content: "PROJECTS";
+            position: absolute;
+            right: -25px;
+            bottom: -45px;
+            font-size: clamp(90px, 17vw, 220px);
+            font-weight: 800;
+            color: rgba(255,255,255,0.035);
+            pointer-events: none;
+        }
+
+        .projects-hero .hero-label {
+            color: #c0a98b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .projects-hero h1 {
+            color: #ffffff;
+            font-size: clamp(48px, 7vw, 82px);
+            max-width: 850px;
+            line-height: 1.1;
+        }
+
+        .projects-hero h1 span {
+            color: #c0a98b;
+        }
+
+        .projects-hero .hero-description {
+            color: #c9c7c1;
+            max-width: 600px;
+            margin-top: 25px;
+            font-size: 17px;
+        }
+
+        .hero-index {
+            margin-top: 35px;
+            color: #c0a98b;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        /* PROJECT SECTION */
+
+        .projects-section {
+            padding: 95px 8%;
+            background: #f8f7f4;
+        }
+
+        .projects-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+
+        .projects-intro .section-label {
+            color: #a28b70;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .projects-intro h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            color: #20201e;
+        }
+
+        .projects-intro .intro-description {
+            max-width: 420px;
+            color: #77766f;
+            font-size: 15px;
+        }
+
+        /* FILTER BUTTONS */
+
+        .project-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e8e5df;
+        }
+
+        .filter-button {
+            padding: 11px 22px;
+            background: transparent;
+            color: #55544f;
+            border: 1px solid #dedbd3;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            background: #20201e;
+            color: #ffffff;
+            border-color: #20201e;
+        }
+
+        /* PROJECT GRID */
+
+        #projectsContainer {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        /* PROJECT CARDS */
+
+        #projectsContainer .project-card,
+        #projectsContainer .home-card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 35px;
+            background: #ffffff;
+            border: 1px solid #e8e5df;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #projectsContainer .project-card:hover,
+        #projectsContainer .home-card:hover {
+            transform: translateY(-6px);
+            border-color: #c0a98b;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        #projectsContainer h3 {
+            font-size: 25px;
+            color: #20201e;
+            margin-bottom: 15px;
+        }
+
+        #projectsContainer p {
+            color: #77766f;
+            line-height: 1.8;
+        }
+
+        #projectsContainer a {
+            color: #a28b70;
+            font-weight: 600;
+        }
+
+        #projectsContainer .project-category {
+            color: #a28b70;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        #projectsContainer .project-technologies {
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .projects-loading {
+            grid-column: 1 / -1;
+            padding: 60px 20px;
+            background: #ffffff;
+            border: 1px solid #e8e5df;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        /* CONTACT SECTION */
+
+        .projects-cta {
+            padding: 90px 8%;
+            text-align: center;
+            background: #efede7;
+        }
+
+        .projects-cta .cta-label {
+            color: #a28b70;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .projects-cta h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            color: #20201e;
+            margin-bottom: 20px;
+        }
+
+        .projects-cta p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #77766f;
+        }
+
+        .projects-cta .primary-button {
+            display: inline-flex;
+            padding: 14px 28px;
+            background: #20201e;
+            color: #ffffff;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .projects-cta .primary-button:hover {
+            background: #a28b70;
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .projects-hero {
+                min-height: 350px;
+                padding: 70px 6%;
+            }
+
+            .projects-section {
+                padding: 65px 6%;
+            }
+
+            #projectsContainer {
+                grid-template-columns: 1fr;
+            }
+
+            #projectsContainer .project-card,
+            #projectsContainer .home-card {
+                padding: 27px;
+            }
+
+            .project-filters {
+                gap: 9px;
+            }
+
+            .filter-button {
+                padding: 9px 15px;
+                font-size: 12px;
+            }
+
+            .projects-cta {
+                padding: 65px 6%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <a href="/index.html" class="logo">ELVORA</a>
+
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/skills.html">Skills</a>
+                <a href="/experience.html">Experience</a>
+                <a href="/certificates.html">Certificates</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="projects-hero">
+
+            <p class="hero-label">
+                MY CREATIVE WORK
+            </p>
+
+            <h1>
+                Selected <span>Projects.</span>
+            </h1>
+
+            <p class="hero-description">
+                A collection of ideas, experiments and digital
+                solutions built through creativity, curiosity
+                and continuous learning.
+            </p>
+
+            <div class="hero-index">
+                EXPLORE MY WORK &nbsp; / &nbsp; 2026
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+
+        <section class="projects-section">
+
+            <div class="projects-intro">
+
+                <div>
+                    <p class="section-label">
+                        PORTFOLIO / 01
+                    </p>
+
+                    <h2>Things I've Built</h2>
+                </div>
+
+                <p class="intro-description">
+                    Each project represents an opportunity to
+                    learn something new, solve a problem and
+                    transform an idea into a working solution.
+                </p>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="project-filters">
+
+                <button class="filter-button active"
+                    data-category="all">
+                    All Projects
+                </button>
+
+                <button class="filter-button"
+                    data-category="Web Development">
+                    Web Development
+                </button>
+
+                <button class="filter-button"
+                    data-category="Artificial Intelligence">
+                    Artificial Intelligence
+                </button>
+
+                <button class="filter-button"
+                    data-category="Java Development">
+                    Java Development
+                </button>
+
+                <button class="filter-button"
+                    data-category="Python Development">
+                    Python Development
+                </button>
+
+            </div>
+
+
+            <!-- DATABASE PROJECTS -->
+
+            <div id="projectsContainer">
+
+                <div class="projects-loading">
+                    Loading projects from ELVORA...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT CTA -->
+
+        <section class="projects-cta">
+
+            <p class="cta-label">
+                HAVE A PROJECT IDEA?
+            </p>
+
+            <h2>Let's Build Something Meaningful.</h2>
+
+            <p>
+                Have an interesting idea or opportunity?
+                Let's connect and explore what we can create.
+            </p>
+
+            <a href="/contact.html" class="primary-button">
+                Get In Touch →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <a href="/index.html" class="logo">ELVORA</a>
+
+        <p>Creating Digital Experiences That Matter.</p>
+
+        <p class="footer-copy">
+            © 2026 ELVORA. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/js/projects.js"></script>
+    <script src="/js/visitor-tracking.js"></script>
+
+</body>
+
+</html>

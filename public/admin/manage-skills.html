@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Skills | ELVORA Admin</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/skills-admin.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>ELVORA.</h2>
+                <p>ADMIN PANEL</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/admin/dashboard.html" class="nav-link">
+                    Overview
+                </a>
+
+                <a href="/admin/manage-projects.html" class="nav-link">
+                    Projects
+                </a>
+
+                <a href="/admin/manage-skills.html" class="nav-link active">
+                    Skills
+                </a>
+
+                <a href="/admin/manage-certificates.html" class="nav-link">
+                    Certificates
+                </a>
+
+                <a href="/admin/messages.html" class="nav-link">
+                    Messages
+                </a>
+
+                <a href="/admin/analytics.html" class="nav-link">
+                    Analytics
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button type="button" id="logoutButton" class="logout-button">
+                    Log Out
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="header-label">PORTFOLIO MANAGEMENT</p>
+                    <h1>Manage Skills</h1>
+                    <p class="header-description">
+                        Add, update and organize your technical skills.
+                    </p>
+                </div>
+            </header>
+
+
+            <!-- SKILLS MANAGEMENT -->
+            <section class="management-layout">
+
+                <!-- SKILL FORM -->
+                <div class="management-form">
+
+                    <h2 id="formHeading">Add New Skill</h2>
+
+                    <form id="skillForm">
+
+                        <div class="form-group">
+                            <label for="name">Skill Name</label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Example: Java"
+                                maxlength="60"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="category">Skill Category</label>
+
+                            <select id="category" required>
+
+                                <option value="">Select Category</option>
+
+                                <option value="Programming Languages">
+                                    Programming Languages
+                                </option>
+
+                                <option value="Frontend Development">
+                                    Frontend Development
+                                </option>
+
+                                <option value="Backend Development">
+                                    Backend Development
+                                </option>
+
+                                <option value="Database">
+                                    Database
+                                </option>
+
+                                <option value="Tools">
+                                    Tools
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="proficiency">
+                                Proficiency Level (0–100%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="proficiency"
+                                min="0"
+                                max="100"
+                                value="50"
+                                required
+                            >
+                        </div>
+
+
+                        <p id="formMessage"></p>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" id="saveSkillButton">
+                                Save Skill
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelEditButton"
+                                hidden
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- SKILLS LIST -->
+                <div class="management-list">
+
+                    <div class="list-heading">
+                        <h2>Your Skills</h2>
+                        <span id="totalSkills">0 Skills</span>
+                    </div>
+
+                    <div id="skillsList">
+                        <p>Loading skills...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 ELVORA. All rights reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- AUTHENTICATION AND LOGOUT -->
+    <script>
+
+        async function checkAdminLogin() {
+
+            try {
+
+                const response = await fetch("/api/auth/check", {
+                    credentials: "same-origin"
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    window.location.href = "/admin/login.html";
+                    return;
+                }
+
+            } catch (error) {
+
+                console.error("Authentication error:", error);
+                window.location.href = "/admin/login.html";
+
+            }
+
+        }
+
+        checkAdminLogin();
+
+
+        // LOGOUT
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+
+            if (!confirm("Are you sure you want to log out?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/api/auth/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    window.location.href = "/admin/login.html";
+
+                } else {
+
+                    alert("Unable to logout. Please try again.");
+
+                }
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+                alert("Server connection failed.");
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- SKILLS FUNCTIONALITY -->
+    <script src="/js/manage-skills.js"></script>
+
+</body>
+</html>

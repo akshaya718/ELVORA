@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skills | ELVORA</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/animations.css">
+
+    <style>
+        .skills-hero {
+            min-height: 390px;
+            padding: 100px 9%;
+            background: #20201e;
+            color: #f8f6f1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skills-hero::after {
+            content: "SKILLS";
+            position: absolute;
+            right: -20px;
+            bottom: -45px;
+            font-size: clamp(100px, 19vw, 240px);
+            font-weight: 800;
+            color: rgba(255,255,255,0.035);
+            pointer-events: none;
+        }
+
+        .skills-hero .hero-label {
+            color: #c5a77b;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .skills-hero h1 {
+            font-size: clamp(45px, 7vw, 82px);
+            line-height: 1.05;
+            font-weight: 500;
+            max-width: 800px;
+        }
+
+        .skills-hero h1 span {
+            color: #c5a77b;
+            font-style: italic;
+        }
+
+        .skills-hero > p:last-child {
+            color: #c5c2bb;
+            margin-top: 24px;
+            font-size: 17px;
+        }
+
+        .skills-intro {
+            padding: 90px 9% 45px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .skills-intro .section-heading h2 {
+            font-size: clamp(32px, 4vw, 48px);
+        }
+
+        .skills-intro .intro-description {
+            color: #77746e;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .skills-list-section {
+            padding: 45px 9% 100px;
+        }
+
+        .skills-list-section .section-heading {
+            margin-bottom: 35px;
+        }
+
+        #skillsContainer {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        #skillsContainer > * {
+            min-width: 0;
+        }
+
+        #skillsContainer .skill-card,
+        #skillsContainer .home-card {
+            background: #fff;
+            border: 1px solid #e9e5dd;
+            border-radius: 5px;
+            padding: 30px;
+            min-height: 160px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #skillsContainer .skill-card:hover,
+        #skillsContainer .home-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        #skillsContainer h3 {
+            color: #252522;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        #skillsContainer p {
+            color: #77746e;
+            line-height: 1.7;
+        }
+
+        #skillsContainer .skill-progress-background {
+            height: 7px;
+            background: #eeeae2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+
+        #skillsContainer .skill-progress-bar {
+            height: 100%;
+            background: #b49365;
+            border-radius: 20px;
+        }
+
+        .skills-cta {
+            background: #eeeae2;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .skills-cta > p {
+            color: #9b7950;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .skills-cta h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 500;
+            color: #252522;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 700px) {
+            .skills-hero {
+                padding: 80px 7%;
+                min-height: 320px;
+            }
+
+            .skills-intro {
+                padding: 65px 7% 30px;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .skills-list-section {
+                padding: 35px 7% 70px;
+            }
+
+            #skillsContainer {
+                grid-template-columns: 1fr;
+            }
+
+            #skillsContainer .skill-card,
+            #skillsContainer .home-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="/index.html" class="logo">ELVORA</a>
+
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/skills.html">Skills</a>
+                <a href="/experience.html">Experience</a>
+                <a href="/certificates.html">Certificates</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="skills-hero">
+            <p class="hero-label">MY TECHNICAL TOOLKIT</p>
+            <h1>Skills & <span>Expertise.</span></h1>
+            <p>Technologies, tools and abilities I continue to explore.</p>
+        </section>
+
+        <section class="skills-intro">
+
+            <div class="section-heading">
+                <p>MY CAPABILITIES</p>
+                <h2>Learning Through Building.</h2>
+            </div>
+
+            <p class="intro-description">
+                My technical skills continue to grow through coursework,
+                personal projects and hands-on learning. I focus on
+                developing a strong foundation and applying what I learn
+                to practical problems.
+            </p>
+
+        </section>
+
+        <section class="skills-list-section">
+
+            <div class="section-heading">
+                <p>TECHNOLOGY STACK</p>
+                <h2>What I Work With</h2>
+            </div>
+
+            <div id="skillsContainer">
+
+                <p class="analytics-empty">Loading skills...</p>
+
+            </div>
+
+        </section>
+
+        <section class="skills-cta">
+            <p>ALWAYS LEARNING</p>
+            <h2>Growing One Skill at a Time.</h2>
+            <a href="/projects.html" class="primary-button">
+                Explore My Projects →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="/index.html" class="logo">ELVORA</a>
+        <p>Creating Digital Experiences That Matter.</p>
+        <p class="footer-copy">© 2026 ELVORA. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/skills.js"></script>
+    <script src="/js/visitor-tracking.js"></script>
+
+</body>
+</html>

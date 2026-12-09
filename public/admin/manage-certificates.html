@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Certificates | ELVORA Admin</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/certificates-admin.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>ELVORA.</h2>
+                <p>ADMIN PANEL</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/admin/dashboard.html" class="nav-link">
+                    Overview
+                </a>
+
+                <a href="/admin/manage-projects.html" class="nav-link">
+                    Projects
+                </a>
+
+                <a href="/admin/manage-skills.html" class="nav-link">
+                    Skills
+                </a>
+
+                <a href="/admin/manage-certificates.html" class="nav-link active">
+                    Certificates
+                </a>
+
+                <a href="/admin/messages.html" class="nav-link">
+                    Messages
+                </a>
+
+                <a href="/admin/analytics.html" class="nav-link">
+                    Analytics
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Log Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- PAGE HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+
+                    <p class="header-label">
+                        PORTFOLIO MANAGEMENT
+                    </p>
+
+                    <h1>Manage Certificates</h1>
+
+                    <p class="header-description">
+                        Add, edit and manage your professional certificates.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <!-- CERTIFICATE MANAGEMENT -->
+            <section class="management-layout">
+
+
+                <!-- CERTIFICATE FORM -->
+                <div class="management-form">
+
+                    <h2 id="formHeading">
+                        Add New Certificate
+                    </h2>
+
+                    <form id="certificateForm">
+
+
+                        <div class="form-group">
+
+                            <label for="title">
+                                Certificate Title *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                name="title"
+                                placeholder="Example: AI Foundation Course"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="organization">
+                                Issuing Organization
+                            </label>
+
+                            <input
+                                type="text"
+                                id="organization"
+                                name="organization"
+                                placeholder="Example: TCS"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="issue_date">
+                                Issue Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="issue_date"
+                                name="issue_date"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="certificate_url">
+                                Certificate URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="certificate_url"
+                                name="certificate_url"
+                                placeholder="https://example.com/certificate"
+                            >
+
+                        </div>
+
+
+                        <p id="formMessage"></p>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                id="saveCertificateButton"
+                            >
+                                Save Certificate
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelEditButton"
+                                style="display: none;"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- CERTIFICATE LIST -->
+                <div class="management-list">
+
+                    <div class="list-heading">
+
+                        <div>
+
+                            <h2>Your Certificates</h2>
+
+                            <p>
+                                All your added certificates appear here.
+                            </p>
+
+                        </div>
+
+                        <span id="totalCertificates">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div id="certificatesList">
+
+                        <p class="empty-message">
+                            Loading certificates...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <p>
+                    © 2026 ELVORA. All rights reserved.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADMIN AUTHENTICATION -->
+    <script>
+
+        async function checkAdminLogin() {
+
+            try {
+
+                const response = await fetch("/api/auth/check", {
+                    credentials: "same-origin"
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+
+                    window.location.href = "/admin/login.html";
+                    return;
+
+                }
+
+            } catch (error) {
+
+                console.error("Authentication error:", error);
+
+                window.location.href = "/admin/login.html";
+
+            }
+
+        }
+
+        checkAdminLogin();
+
+
+        // ADMIN LOGOUT
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+
+            if (!confirm("Are you sure you want to log out?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/api/auth/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    window.location.href = "/admin/login.html";
+
+                } else {
+
+                    alert("Unable to logout. Please try again.");
+
+                }
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                alert("Server connection failed.");
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- CERTIFICATE FUNCTIONALITY -->
+    <script src="/js/manage-certificates.js"></script>
+
+</body>
+</html>

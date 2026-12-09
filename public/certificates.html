@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificates | ELVORA</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/animations.css">
+
+    <style>
+        .certificate-hero {
+            min-height: 390px;
+            padding: 100px 9%;
+            background: #20201e;
+            color: #f8f6f1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate-hero::after {
+            content: "AWARDS";
+            position: absolute;
+            right: -15px;
+            bottom: -35px;
+            font-size: clamp(90px, 17vw, 210px);
+            font-weight: 800;
+            color: rgba(255,255,255,0.035);
+            pointer-events: none;
+        }
+
+        .certificate-hero .hero-label {
+            color: #c5a77b;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .certificate-hero h1 {
+            font-size: clamp(40px, 7vw, 76px);
+            line-height: 1.1;
+            font-weight: 500;
+            max-width: 900px;
+        }
+
+        .certificate-hero h1 span {
+            color: #c5a77b;
+            font-style: italic;
+        }
+
+        .certificate-hero > p:last-child {
+            color: #c5c2bb;
+            margin-top: 24px;
+            font-size: 17px;
+        }
+
+        .certificate-intro {
+            padding: 90px 9% 65px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .certificate-intro .section-heading h2 {
+            font-size: clamp(32px, 4vw, 48px);
+        }
+
+        .certificate-intro .intro-description {
+            color: #77746e;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .certificate-list-section {
+            padding: 55px 9% 100px;
+            background: #f7f5f0;
+        }
+
+        .certificate-list-section .section-heading {
+            margin-bottom: 35px;
+        }
+
+        #certificatesContainer {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        #certificatesContainer > * {
+            min-width: 0;
+        }
+
+        #certificatesContainer .certificate-card,
+        #certificatesContainer .home-card {
+            background: #fff;
+            border: 1px solid #e8e3da;
+            border-radius: 5px;
+            padding: 30px;
+            position: relative;
+            overflow-wrap: anywhere;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #certificatesContainer .certificate-card:hover,
+        #certificatesContainer .home-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        #certificatesContainer h3 {
+            color: #252522;
+            font-size: 21px;
+            line-height: 1.4;
+            margin: 15px 0 12px;
+        }
+
+        #certificatesContainer p {
+            color: #77746e;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        #certificatesContainer a {
+            color: #98764e;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        #certificatesContainer a:hover {
+            color: #252522;
+        }
+
+        .certificate-symbol {
+            width: 48px;
+            height: 48px;
+            border: 1px solid #d8c5a7;
+            color: #a38359;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            border-radius: 50%;
+        }
+
+        .certificate-cta {
+            background: #20201e;
+            color: #f8f6f1;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .certificate-cta > p {
+            color: #c5a77b;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .certificate-cta h2 {
+            font-size: clamp(29px, 4vw, 45px);
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 700px) {
+            .certificate-hero {
+                min-height: 320px;
+                padding: 80px 7%;
+            }
+
+            .certificate-intro {
+                padding: 65px 7% 45px;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .certificate-list-section {
+                padding: 45px 7% 75px;
+            }
+
+            #certificatesContainer {
+                grid-template-columns: 1fr;
+            }
+
+            #certificatesContainer .certificate-card,
+            #certificatesContainer .home-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="/index.html" class="logo">ELVORA</a>
+
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/skills.html">Skills</a>
+                <a href="/experience.html">Experience</a>
+                <a href="/certificates.html">Certificates</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="certificate-hero">
+            <p class="hero-label">MY ACHIEVEMENTS</p>
+            <h1>Certificates & <span>Recognition.</span></h1>
+            <p>A collection of courses, certifications and learning milestones.</p>
+        </section>
+
+        <section class="certificate-intro">
+
+            <div class="section-heading">
+                <p>CONTINUOUS LEARNING</p>
+                <h2>Knowledge in Progress.</h2>
+            </div>
+
+            <p class="intro-description">
+                Every course and certification represents a new
+                opportunity to learn, explore and strengthen my
+                understanding of technology.
+
+                These achievements reflect my commitment to
+                continuous learning and professional development.
+            </p>
+
+        </section>
+
+        <section class="certificate-list-section">
+
+            <div class="section-heading">
+                <p>MY CREDENTIALS</p>
+                <h2>Certificates & Courses</h2>
+            </div>
+
+            <div id="certificatesContainer">
+
+                <p class="analytics-empty">Loading certificates...</p>
+
+            </div>
+
+        </section>
+
+        <section class="certificate-cta">
+            <p>KEEP LEARNING</p>
+            <h2>Every Achievement Starts With Curiosity.</h2>
+            <a href="/contact.html" class="primary-button">
+                Get In Touch →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="/index.html" class="logo">ELVORA</a>
+        <p>Creating Digital Experiences That Matter.</p>
+        <p class="footer-copy">© 2026 ELVORA. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/certificates.js"></script>
+    <script src="/js/visitor-tracking.js"></script>
+
+</body>
+</html>

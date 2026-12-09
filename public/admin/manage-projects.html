@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ELVORA | Manage Projects</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/projects-admin.css">
+
+    <style>
+        .admin-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .admin-page-header h1 {
+            margin: 8px 0;
+        }
+
+        .admin-page-header p {
+            color: #777;
+        }
+
+        .project-form-section,
+        .project-list-section {
+            margin-bottom: 35px;
+        }
+
+        .project-form-section,
+        .project-list-section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .page-brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .page-brand span {
+            color: #b18b61;
+        }
+
+        @media(max-width: 700px) {
+            .admin-page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SAME SIDEBAR AS DASHBOARD -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>ELVORA<span>.</span></h2>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/admin/dashboard.html" class="nav-link">
+                Overview
+            </a>
+
+            <a href="/admin/manage-projects.html" class="nav-link active">
+                Projects
+            </a>
+
+            <a href="/admin/manage-skills.html" class="nav-link">
+                Skills
+            </a>
+
+            <a href="/admin/manage-certificates.html" class="nav-link">
+                Certificates
+            </a>
+
+            <a href="/admin/messages.html" class="nav-link">
+                Messages
+            </a>
+
+            <a href="/admin/analytics.html" class="nav-link">
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-button">
+                Log Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="admin-page-header">
+
+            <div>
+                <p class="header-label">PORTFOLIO MANAGEMENT</p>
+                <h1>Manage Projects</h1>
+                <p class="header-description">
+                    Add, update and organize your portfolio projects.
+                </p>
+            </div>
+
+            <div class="page-brand">
+                ELVORA<span>.</span>
+            </div>
+
+        </header>
+
+
+        <!-- PROJECT FORM -->
+        <section class="project-form-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="formHeading">Add New Project</h2>
+                    <p>Enter your project information below.</p>
+                </div>
+            </div>
+
+            <form id="projectForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="title">Project Title *</label>
+                        <input type="text" id="title" name="title"
+                            placeholder="Enter project title"
+                            maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Project Category</label>
+
+                        <select id="category" name="category">
+                            <option value="Web Development">Web Development</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Java Development">Java Development</option>
+                            <option value="Python Development">Python Development</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Project Description *</label>
+                        <textarea id="description" name="description"
+                            placeholder="Describe your project..."
+                            rows="5" maxlength="3000" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="technologies">Technologies Used</label>
+                        <input type="text" id="technologies" name="technologies"
+                            placeholder="HTML, CSS, JavaScript">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Project Image URL</label>
+                        <input type="url" id="image" name="image"
+                            placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="github_url">GitHub URL</label>
+                        <input type="url" id="github_url" name="github_url"
+                            placeholder="https://github.com/username/project">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="live_url">Live Project URL</label>
+                        <input type="url" id="live_url" name="live_url"
+                            placeholder="https://yourproject.com">
+                    </div>
+
+                </div>
+
+                <div class="featured-option">
+                    <input type="checkbox" id="featured" name="featured">
+                    <label for="featured">
+                        Mark this as a featured project
+                    </label>
+                </div>
+
+                <p id="formMessage" role="alert"></p>
+
+                <div class="form-buttons">
+
+                    <button type="submit" id="saveProjectButton">
+                        Save Project
+                    </button>
+
+                    <button type="button" id="cancelEditButton"
+                        class="cancel-button" hidden>
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PROJECT LIST -->
+        <section class="project-list-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Your Projects</h2>
+                    <p>All projects saved in your database.</p>
+                </div>
+
+                <span id="totalProjects" class="project-count">
+                    0 Projects
+                </span>
+            </div>
+
+            <div id="projectsList" class="projects-list">
+                <p class="loading-message">Loading projects...</p>
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 ELVORA. Creating Digital Experiences That Matter.
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    // Check whether the admin is logged in
+    async function checkAdminLogin() {
+        try {
+            const response = await fetch("/api/auth/check", {
+                credentials: "same-origin"
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                window.location.href = "/admin/login.html";
+                return;
+            }
+
+            // Admin is authenticated
+        } catch (error) {
+            console.error("Authentication error:", error);
+            window.location.href = "/admin/login.html";
+        }
+    }
+
+    checkAdminLogin();
+
+    // Logout
+    document.getElementById("logoutButton").addEventListener("click", async function () {
+        if (!confirm("Are you sure you want to log out?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                window.location.href = "/admin/login.html";
+            } else {
+                alert("Unable to log out. Please try again.");
+            }
+        } catch (error) {
+            alert("Server connection failed.");
+        }
+    });
+</script>
+
+<script src="/js/manage-projects.js"></script>
+</body>
+</html>
